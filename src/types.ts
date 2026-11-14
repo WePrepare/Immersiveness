@@ -14,6 +14,8 @@ export interface PresenceFrame {
 
 export type AttentionTarget =
   | { kind: "panelist"; id: string }
+  // Added by the build (spec 6.2 says head_only yields "a single merged 'on screen'" but 5 has no kind for it).
+  | { kind: "onscreen" }
   | { kind: "self" }
   | { kind: "workspace" }
   | { kind: "offscreen" }
@@ -54,8 +56,32 @@ export interface RoomCues {
   pan: Record<string, number>;
 }
 
+export interface Rect {
+  x: number;
+  y: number;
+  w: number;
+  h: number;
+}
+
+/** Live tile rectangles, in the same pixel space as the gaze point. Recomputed by the room, never cached here. */
+export interface Layout {
+  window: Rect;
+  self: Rect;
+  workspace: Rect;
+  panelists: Record<string, Rect>;
+}
+
+/** Where the interview is, as M06 knows it. Away handling depends on it (spec 6.7). */
+export type Phase =
+  | "idle"
+  | "interviewer_about_to_speak"
+  | "interviewer_speaking"
+  | "student_answering"
+  | "working_out_reply";
+
 /** What M06 already knows about the room. */
 export interface RoomSnapshot {
   panelists: string[];
   speaker: string | "student" | null;
+  phase?: Phase;
 }
