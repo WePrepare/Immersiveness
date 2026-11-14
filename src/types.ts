@@ -85,3 +85,13 @@ export interface RoomSnapshot {
   speaker: string | "student" | null;
   phase?: Phase;
 }
+
+/** What the sensor is allowed to do right now (the degradation ladder, FR-22.13). */
+export interface SensorPlan {
+  step: 0 | 1 | 2 | 3;
+  sensorFps: number;
+  depth: boolean;
+  /** false from step 2: head pose only, so the attention target falls back to the head-only path. */
+  gaze: boolean;
+  sensorOn: boolean;
+}

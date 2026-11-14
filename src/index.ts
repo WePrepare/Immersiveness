@@ -1,3 +1,5 @@
+export { createLadder, LADDER, PLANS } from "./ladder";
+export type { Ladder } from "./ladder";
 export { createDirector, DIRECTOR } from "./director";
 export { classify, createEstimator, ESTIMATOR, sameTarget } from "./estimator";
 export type { Calibration, GazeMapper, GazePoint } from "./estimator";
