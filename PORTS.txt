@@ -1,0 +1,2 @@
+M22  Immersiveness   API 8122 (reserved, unused)   WEB 5222   Phase 3   Owner: to assign
+API = 8100 + 22, web = 5200 + 22. No backend in v1 (spec 15.4).
