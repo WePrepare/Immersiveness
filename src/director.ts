@@ -1,3 +1,4 @@
+import { createNodder } from "./nods";
 import type { HeadCue, LookAt, PresenceState, RoomCues, RoomSnapshot } from "./types";
 
 /** Time and chance are injected, so the director is a function of its inputs and every rule is a unit test (FR-22.6). */
@@ -56,6 +57,7 @@ function baseAttentive(id: string, room: RoomSnapshot): number {
 
 export function createDirector(deps: DirectorDeps) {
   const heads = new Map<string, HeadState>();
+  const nodder = createNodder({ random: deps.random });
   let started = false;
   let lastSpeaker: RoomSnapshot["speaker"] = null;
   const away = { since: null as number | null, holdStart: null as number | null, capped: false, lineSaid: false };
@@ -159,6 +161,13 @@ export function createDirector(deps: DirectorDeps) {
           out[id] = { lookAt: h.shown, attentive, nod: false };
         }
       });
+
+      // Backchannel nods (spec 6.6): microphone only, so the camera being off changes nothing. Nobody nods at an empty chair.
+      if (room.studentSpeaking !== undefined) {
+        const listeners = Object.entries(out).filter(([id]) => room.speaker !== id).map(([id, h]) => ({ id, attentive: h.attentive }));
+        const nodding = nodder.step(t, room.studentSpeaking, presence?.target.kind === "away" ? [] : listeners);
+        for (const id of nodding) if (out[id]) out[id] = { ...out[id], nod: true };
+      }
 
       // Away handling (spec 6.7). `unknown` never holds anything.
       let holdLine = false;

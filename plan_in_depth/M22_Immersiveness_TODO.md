@@ -62,7 +62,7 @@ top of this section.**
 
 | | |
 |---|---|
-| Status | **Started, logic only** (2026-11-14). In this repo: data contracts, the attention estimator, the calibrator (implicit fit, four-corner fallback, refinement), the degradation ladder (steps down on the speaking head's frame rate, never back up), and the director (mutual gaze, staggered panel gaze, away handling). 61 tests pass; typecheck clean. **Tested on scripted frames and a simulated person only: no real camera, no sensor, no `TalkingHead` props, no hook, no consent card.** On the simulated person the region accuracy stays above 85% up to about 3 degrees of per-frame gaze noise and drops to 74% at 4 and 48% at 6; real webcam noise is unmeasured. 🟡 below = logic built, nothing real feeds it. |
+| Status | **Started, logic only** (2026-11-14). In this repo: data contracts, the attention estimator, the calibrator (implicit fit, four-corner fallback, refinement), backchannel nods (mic-only, at pauses; `RoomSnapshot.studentSpeaking` must come from M11 `useTurnTaking`), the degradation ladder (steps down on the speaking head's frame rate, never back up), and the director (mutual gaze, staggered panel gaze, away handling). 73 tests pass; typecheck clean. **Tested on scripted frames and a simulated person only: no real camera, no sensor, no `TalkingHead` props, no hook, no consent card.** On the simulated person the region accuracy stays above 85% up to about 3 degrees of per-frame gaze noise and drops to 74% at 4 and 48% at 6; real webcam noise is unmeasured. 🟡 below = logic built, nothing real feeds it. |
 | Spec | Drafted 2026-11-13; unreviewed. |
 | Scope | 25 functional requirements (15 P0, 9 P1, 1 P2), 13 acceptance metrics (6 release-blocking), 18 edge cases. |
 | Backend | None planned. |
@@ -89,7 +89,7 @@ top of this section.**
 | FR-22.13 | Degradation ladder; heads have priority | P0 | 🟡 |
 | FR-22.14 | Kill switch, flags, reduced motion, "keep it simple" | P0 | ⬜ |
 | FR-22.15 | In-memory bus; nothing stored in practice; nothing to M18 | P0 | 🟡 |
-| FR-22.16 | Backchannel nods | P1 | ⬜ |
+| FR-22.16 | Backchannel nods | P1 | 🟡 |
 | FR-22.17 | Head-coupled depth | P1 | ⬜ |
 | FR-22.18 | Placed voices | P1 | ⬜ |
 | FR-22.19 | Room tone; entry and exit ritual | P1 | ⬜ |

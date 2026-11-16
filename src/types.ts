@@ -84,6 +84,11 @@ export interface RoomSnapshot {
   panelists: string[];
   speaker: string | "student" | null;
   phase?: Phase;
+  /**
+   * The student's voice activity from the microphone (M11's `useTurnTaking`), not the turn state: it is what lets the
+   * panel nod at a pause. Left out, no head ever nods. Nothing about the content of what was said comes in here.
+   */
+  studentSpeaking?: boolean;
 }
 
 /** What the sensor is allowed to do right now (the degradation ladder, FR-22.13). */
