@@ -8,6 +8,8 @@
  */
 export interface NodDeps {
   random: () => number;
+  /** Per-head multiplier on the chance of a nod (pressure mode makes it 0.2 for a cold head). Default 1. */
+  scale?: (id: string) => number;
 }
 
 export const NODS = {
@@ -69,7 +71,7 @@ export function createNodder(deps: NodDeps) {
     for (const l of listeners) {
       const last = lastNod.get(l.id);
       const rested = last === undefined || t - last >= NODS.refractoryMs;
-      const wants = deps.random() < l.attentive * NODS.chanceScale;
+      const wants = deps.random() < l.attentive * NODS.chanceScale * (deps.scale?.(l.id) ?? 1);
       const delay = NODS.pauseMs[0] + (NODS.pauseMs[1] - NODS.pauseMs[0]) * deps.random();
       p.set(l.id, rested && wants ? delay : null);
     }

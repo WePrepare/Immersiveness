@@ -1,3 +1,7 @@
+export { DEFAULT_SENSOR_FPS, FEATURES, nextConsent, REDUCED_MOTION_TURN_SCALE, resolveFeatures } from "./features";
+export type { Calibration as FeatureCalibration, Consent, Feature, FeatureInputs, Features, SensorOffReason } from "./features";
+export { CLOSING_LINE, createPressure, hash01, PRESSURE, pressureAvailable } from "./pressure";
+export type { Availability, EntryFacts, Glance, PressureControl, PressureDeps, PressurePersona } from "./pressure";
 export { createNodder, NODS } from "./nods";
 export type { Listener, NodDeps } from "./nods";
 export { createLadder, LADDER, PLANS } from "./ladder";

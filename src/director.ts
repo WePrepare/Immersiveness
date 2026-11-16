@@ -1,10 +1,14 @@
 import { createNodder } from "./nods";
+import { PRESSURE } from "./pressure";
+import type { PressureControl } from "./pressure";
 import type { HeadCue, LookAt, PresenceState, RoomCues, RoomSnapshot } from "./types";
 
 /** Time and chance are injected, so the director is a function of its inputs and every rule is a unit test (FR-22.6). */
 export interface DirectorDeps {
   now: () => number;
   random: () => number;
+  /** Present when the room can be in pressure mode (spec 6.11). Absent, the room is only ever standard. */
+  pressure?: PressureControl;
 }
 
 /** Spec 6.4, 6.5, 6.7. Every number is [chosen] except where the spec marks a [literature] figure. */
@@ -57,7 +61,10 @@ function baseAttentive(id: string, room: RoomSnapshot): number {
 
 export function createDirector(deps: DirectorDeps) {
   const heads = new Map<string, HeadState>();
-  const nodder = createNodder({ random: deps.random });
+  const nodder = createNodder({
+    random: deps.random,
+    scale: (id) => (deps.pressure && deps.pressure.coolness(id) > 0 ? PRESSURE.nodScale : 1),
+  });
   let started = false;
   let lastSpeaker: RoomSnapshot["speaker"] = null;
   const away = { since: null as number | null, holdStart: null as number | null, capped: false, lineSaid: false };
@@ -132,8 +139,17 @@ export function createDirector(deps: DirectorDeps) {
           case "waiting":
             if (relax) h.mode = "default";
             else if (t >= h.startAt) {
+              const cold = deps.pressure?.coolness(id) ?? 0;
+              if (cold > 0 && deps.random() < cold * PRESSURE.notesInsteadOfLook) {
+                // A cold interviewer sometimes looks down at their notes instead of returning the student's look.
+                h.mode = "averting";
+                h.avert = "down";
+                h.endAt = t + lerp(DIRECTOR.averMs, deps.random());
+                break;
+              }
               h.mode = "mutual";
-              h.endAt = t + lerp(DIRECTOR.mutualDurationMs, deps.random());
+              const longest = cold > 0 ? PRESSURE.mutualUpToMs : DIRECTOR.mutualDurationMs[1];
+              h.endAt = t + lerp([DIRECTOR.mutualDurationMs[0], longest], deps.random());
             }
             break;
           case "mutual":
@@ -152,8 +168,14 @@ export function createDirector(deps: DirectorDeps) {
             break;
         }
 
-        const attentive = baseAttentive(id, room);
-        if (h.mode === "mutual") {
+        const cold = deps.pressure?.coolness(id) ?? 0;
+        // A cold face stays still while listening: attention shows less, in step with how cold this interviewer is.
+        const attentive = baseAttentive(id, room) * (1 - cold);
+        const glance = cold > 0 && room.speaker === "student" && h.mode === "default"
+          ? deps.pressure!.glance(id, t, room.panelists) : null;
+        if (glance) {
+          out[id] = { lookAt: glance === "notes" ? "down" : { panelist: glance.panelist }, attentive, nod: false };
+        } else if (h.mode === "mutual") {
           out[id] = { lookAt: "student", attentive: Math.max(attentive, DIRECTOR.mutualAttentive), nod: false };
         } else if (h.mode === "averting") {
           out[id] = { lookAt: h.avert, attentive, nod: false };
@@ -203,7 +225,12 @@ export function createDirector(deps: DirectorDeps) {
         }
       }
 
-      return { heads: out, holdLine, awayLine, register: "standard", pressure: null, depth: { x: 0, y: 0 }, pan: {} };
+      const cold = deps.pressure?.active() ?? false;
+      if (cold) awayLine = "none";                      // in pressure mode the panel waits and says nothing (spec 6.11)
+      return {
+        heads: out, holdLine, awayLine, register: cold ? "pressure" : "standard",
+        pressure: deps.pressure?.takeCue() ?? null, depth: { x: 0, y: 0 }, pan: {},
+      };
     },
   };
 }
