@@ -1,8 +1,8 @@
 # M22 — TODO · Immersiveness (the Presence Layer)
 
-> **Completion: 0%** — 0 of 25 functional requirements met. The repository exists and holds only this plan; nothing is built.
+> **Completion: 40%** — 3 of 25 requirements are done (FR-22.6, 22.11, 22.12), 14 are partly done and 8 are not started. Logic only: nothing real feeds it yet (see §1).
 >
-> _Method: `(met + ½ × partial) ÷ total`, counted from the spec, 2026-11-13 — the same measure the other modules use._
+> _Method: `(met + ½ × partial) ÷ total`, counted from the requirement rows in §2, 2026-12-03 — the same measure the other modules use._
 
 Task list for taking **M22 — Immersiveness** to 100% of [M22_Immersiveness.md](M22_Immersiveness.md).
 
@@ -62,7 +62,7 @@ top of this section.**
 
 | | |
 |---|---|
-| Status | **Not started.** No code — no sensor, no director, no components, no tests. |
+| Status | **Started, logic only** (2026-11-14). In this repo: data contracts, the attention estimator, the calibrator (implicit fit, four-corner fallback, refinement), pressure mode (`pressure.ts`: entry gate, seeded cues, persona coolness, ease off, closing line; the director's cold register: stiller face, notes glances, longer holds, 0.2x nods, silent away handling), backchannel nods (mic-only, at pauses; `RoomSnapshot.studentSpeaking` must come from M11 `useTurnTaking`), the degradation ladder (steps down on the speaking head's frame rate, never back up), and the director (mutual gaze, staggered panel gaze, away handling). 118 tests pass; typecheck clean. **Tested on scripted frames and a simulated person only: no real camera, no sensor, no `TalkingHead` props, no hook, no consent card.** On the simulated person the region accuracy stays above 85% up to about 3 degrees of per-frame gaze noise and drops to 74% at 4 and 48% at 6; real webcam noise is unmeasured. 🟡 below = logic built, nothing real feeds it. |
 | Spec | Drafted 2026-11-13; unreviewed. |
 | Scope | 25 functional requirements (15 P0, 9 P1, 1 P2), 13 acceptance metrics (6 release-blocking), 18 edge cases. |
 | Backend | None planned. |
@@ -75,30 +75,30 @@ top of this section.**
 | ID | Requirement | P | State |
 |---|---|---|---|
 | FR-22.1 | Sensor in a Web Worker, on device, ≤ 15 fps | P0 | ⬜ |
-| FR-22.2 | Opt-in with an equal "just the preview" choice | P0 | ⬜ |
-| FR-22.3 | Coarse attention target per frame | P0 | ⬜ |
-| FR-22.4 | Implicit calibration, explicit fallback, head-only path | P0 | ⬜ |
-| FR-22.5 | Quality gating to `unknown` | P0 | ⬜ |
-| FR-22.6 | Pure, clock-injected director | P0 | ⬜ |
+| FR-22.2 | Opt-in with an equal "just the preview" choice | P0 | 🟡 |
+| FR-22.3 | Coarse attention target per frame | P0 | 🟡 |
+| FR-22.4 | Implicit calibration, explicit fallback, head-only path | P0 | 🟡 |
+| FR-22.5 | Quality gating to `unknown` | P0 | 🟡 |
+| FR-22.6 | Pure, clock-injected director | P0 | ✅ |
 | FR-22.7 | Directed gaze on `TalkingHead` | P0 | ⬜ |
-| FR-22.8 | Mutual gaze with human timing | P0 | ⬜ |
-| FR-22.9 | Panel gaze | P0 | ⬜ |
-| FR-22.10 | Away handling | P0 | ⬜ |
-| FR-22.11 | Reaction whitelist | P0 | ⬜ |
-| FR-22.12 | No feeling inference; shared forbidden-terms check | P0 | ⬜ |
-| FR-22.13 | Degradation ladder; heads have priority | P0 | ⬜ |
-| FR-22.14 | Kill switch, flags, reduced motion, "keep it simple" | P0 | ⬜ |
-| FR-22.15 | In-memory bus; nothing stored in practice; nothing to M18 | P0 | ⬜ |
-| FR-22.16 | Backchannel nods | P1 | ⬜ |
+| FR-22.8 | Mutual gaze with human timing | P0 | 🟡 |
+| FR-22.9 | Panel gaze | P0 | 🟡 |
+| FR-22.10 | Away handling | P0 | 🟡 |
+| FR-22.11 | Reaction whitelist | P0 | ✅ |
+| FR-22.12 | No feeling inference; shared forbidden-terms check | P0 | ✅ |
+| FR-22.13 | Degradation ladder; heads have priority | P0 | 🟡 |
+| FR-22.14 | Kill switch, flags, reduced motion, "keep it simple" | P0 | 🟡 |
+| FR-22.15 | In-memory bus; nothing stored in practice; nothing to M18 | P0 | 🟡 |
+| FR-22.16 | Backchannel nods | P1 | 🟡 |
 | FR-22.17 | Head-coupled depth | P1 | ⬜ |
 | FR-22.18 | Placed voices | P1 | ⬜ |
 | FR-22.19 | Room tone; entry and exit ritual | P1 | ⬜ |
 | FR-22.20 | Focus mode | P1 | ⬜ |
 | FR-22.21 | Presence questionnaire and study flag | P1 | ⬜ |
 | FR-22.22 | Spoken backchannels; note-taking glance | P2 | ⬜ |
-| FR-22.23 | Pressure mode, opt-in per session | P1 | ⬜ |
-| FR-22.24 | Pressure cues scripted, never from scores or the face | P1 | ⬜ |
-| FR-22.25 | "Ease off" control and the closing line | P1 | ⬜ |
+| FR-22.23 | Pressure mode, opt-in per session | P1 | 🟡 |
+| FR-22.24 | Pressure cues scripted, never from scores or the face | P1 | 🟡 |
+| FR-22.25 | "Ease off" control and the closing line | P1 | 🟡 |
 
 ---
 
