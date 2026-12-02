@@ -11,4 +11,7 @@ npm test          # vitest
 npm run typecheck
 ```
 
-Status: skeleton only. Types, the whitelist and a clock-injected director stub (build day 3's starting point).
+Status: started, logic only (about 40% of the requirements, counted 2026-12-03).
+
+- **Built:** data contracts and the cue whitelist, the attention estimator, the calibrator, the director (mutual gaze, staggered panel gaze, away handling), backchannel nods, opt-in pressure mode and the degradation ladder.
+- **Not built:** the camera sensor, the consent card, the room hook and the `TalkingHead` props. It has been tested on scripted frames and a simulated person only.

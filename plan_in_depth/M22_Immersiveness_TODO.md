@@ -1,8 +1,8 @@
 # M22 — TODO · Immersiveness (the Presence Layer)
 
-> **Completion: not re-measured** — the 0% predates the build; 3 of 25 requirements are done (FR-22.6, 22.11, 22.12) and 7 are partly done. The repository exists and holds only this plan; nothing is built.
+> **Completion: 40%** — 3 of 25 requirements are done (FR-22.6, 22.11, 22.12), 14 are partly done and 8 are not started. Logic only: nothing real feeds it yet (see §1).
 >
-> _Method: `(met + ½ × partial) ÷ total`, counted from the spec, 2026-11-13 — the same measure the other modules use._
+> _Method: `(met + ½ × partial) ÷ total`, counted from the requirement rows in §2, 2026-12-03 — the same measure the other modules use._
 
 Task list for taking **M22 — Immersiveness** to 100% of [M22_Immersiveness.md](M22_Immersiveness.md).
 
