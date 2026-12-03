@@ -1,7 +1,7 @@
 import type { SensorPlan } from "./types";
 
 /**
- * The degradation ladder (spec 6.10, FR-22.13). The talking heads' frame rate has priority over the sensor: when the
+ * The degradation ladder (spec 6.10, FR-23.13). The talking heads' frame rate has priority over the sensor: when the
  * speaking head cannot hold its rate, the sensor gives up work in steps. Pure and clock-injected: the caller passes
  * the time and the measured rate, and the same samples always give the same steps.
  *

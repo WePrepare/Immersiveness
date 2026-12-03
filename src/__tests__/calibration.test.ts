@@ -111,7 +111,7 @@ describe("implicit calibration (spec 6.3)", () => {
         if (got?.kind === "panelist" && got.id === id) right++;
       }
     }
-    expect(right / total).toBeGreaterThanOrEqual(0.85);     // AC-22.6's target, on a simulated person
+    expect(right / total).toBeGreaterThanOrEqual(0.85);     // AC-23.6's target, on a simulated person
   });
 
   it("exactly three non-collinear panelists are enough for the fit", () => {

@@ -1,4 +1,4 @@
-/** M22 data contracts (spec section 5). Presence data never leaves the page. */
+/** M23 data contracts (spec section 5). Presence data never leaves the page. */
 
 export interface PresenceFrame {
   t: number;
@@ -30,7 +30,7 @@ export interface PresenceState {
   speaking: boolean;
 }
 
-/** The whitelist (FR-22.11): look at the student, at a colleague, down, aside; nod; attentiveness. Nothing else. */
+/** The whitelist (FR-23.11): look at the student, at a colleague, down, aside; nod; attentiveness. Nothing else. */
 export const LOOK_AT_KINDS = ["student", "panelist", "down", "aside"] as const;
 
 export type LookAt = "student" | { panelist: string } | "down" | "aside";
@@ -91,7 +91,7 @@ export interface RoomSnapshot {
   studentSpeaking?: boolean;
 }
 
-/** What the sensor is allowed to do right now (the degradation ladder, FR-22.13). */
+/** What the sensor is allowed to do right now (the degradation ladder, FR-23.13). */
 export interface SensorPlan {
   step: 0 | 1 | 2 | 3;
   sensorFps: number;

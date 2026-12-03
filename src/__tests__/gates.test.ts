@@ -23,7 +23,7 @@ describe("director (build day 3 skeleton)", () => {
     expect(heads.b.lookAt).toEqual({ panelist: "a" });
   });
 
-  it("standard register holds nothing, says nothing and applies no pressure (FR-22.23)", () => {
+  it("standard register holds nothing, says nothing and applies no pressure (FR-23.23)", () => {
     const c = createDirector(deps).cues(room, null);
     expect(c.register).toBe("standard");
     expect(c.holdLine).toBe(false);
@@ -31,7 +31,7 @@ describe("director (build day 3 skeleton)", () => {
     expect(c.pressure).toBeNull();
   });
 
-  it("no head ever receives a cue outside the whitelist (FR-22.11)", () => {
+  it("no head ever receives a cue outside the whitelist (FR-23.11)", () => {
     const { heads } = createDirector(deps).cues(room, null);
     for (const h of Object.values(heads)) {
       const k = typeof h.lookAt === "string" ? h.lookAt : "panelist";
@@ -43,7 +43,7 @@ describe("director (build day 3 skeleton)", () => {
 });
 
 describe("gates", () => {
-  it("director is clock-injected: no Date.now, no Math.random, no performance.now (FR-22.6)", () => {
+  it("director is clock-injected: no Date.now, no Math.random, no performance.now (FR-23.6)", () => {
     const src = readFileSync(join(SRC, "director.ts"), "utf8");
     expect(src).not.toMatch(/Date\.now|Math\.random|performance\.now/);
   });
@@ -55,7 +55,7 @@ describe("gates", () => {
     }
   });
 
-  it("no inference of feeling, personality or honesty (FR-22.12 forbidden terms)", () => {
+  it("no inference of feeling, personality or honesty (FR-23.12 forbidden terms)", () => {
     const forbidden = /\b(nervous|anxious|confident|honest|lying|deceptive|stress(ed)?|emotion)\b/i;
     for (const f of files) {
       const src = readFileSync(join(SRC, f), "utf8")

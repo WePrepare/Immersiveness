@@ -9,7 +9,7 @@ function run(l: ReturnType<typeof createLadder>, fps: number | null, t0: number,
   return p;
 }
 
-describe("degradation ladder (spec 6.10, FR-22.13)", () => {
+describe("degradation ladder (spec 6.10, FR-23.13)", () => {
   it("starts with everything on", () => {
     expect(createLadder().plan()).toEqual(PLANS[0]);
     expect(PLANS[0]).toMatchObject({ sensorFps: 15, depth: true, gaze: true, sensorOn: true });

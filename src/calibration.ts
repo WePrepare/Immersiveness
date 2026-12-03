@@ -2,7 +2,7 @@ import type { Calibration, GazeMapper, GazePoint } from "./estimator";
 import type { PresenceFrame, Rect } from "./types";
 
 /**
- * Calibration without a calibration screen (spec 6.3, FR-22.4).
+ * Calibration without a calibration screen (spec 6.3, FR-23.4).
  *
  * During each panelist's greeting the speaking tile is the only thing moving, so the student is probably looking at it.
  * The middle of each greeting gives one (feature, screen point) pair; an affine map is fitted from those. Every number

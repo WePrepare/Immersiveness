@@ -1,9 +1,11 @@
-# M22 — Immersiveness (the Presence Layer)
+# M23 — Immersiveness (the Presence Layer)
+
+> Numbered **M23** since 2026-12-03. It was drafted as M22, which is Follow Your Goal.
 
 Closes the loop from the student back to the interviewer faces: where the student looks changes where the panel looks.
-Everything runs in the browser, on device. No backend in v1 (port 8122 reserved, web on 5222).
+Everything runs in the browser, on device. No backend in v1 (port 8123 reserved, web on 5223).
 
-Spec: `plan_in_depth/M22_Immersiveness.md` · Status: `plan_in_depth/M22_Immersiveness_TODO.md`
+Spec: `plan_in_depth/M23_Immersiveness.md` · Status: `plan_in_depth/M23_Immersiveness_TODO.md`
 
 ```bash
 npm install
