@@ -1,7 +1,7 @@
 import type { SensorPlan } from "./types";
 
 /**
- * Which parts of the room are on right now (FR-23.2, FR-23.14; EC-23.1, 22.2, 22.10, 22.12 to 22.15). Pure.
+ * Which parts of the room are on right now (FR-23.2, FR-23.14; EC-23.1, 23.2, 23.10, 23.12 to 23.15). Pure.
  *
  * Everything that follows from the student's camera hangs off one decision, `sensor`, and everything else (nods, placed
  * voices, room tone, the entry and exit ritual) works without it. That is what lets the room be fully usable with the

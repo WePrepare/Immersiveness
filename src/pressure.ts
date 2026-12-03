@@ -1,7 +1,7 @@
 import type { PressureCue } from "./types";
 
 /**
- * Pressure mode (spec 6.11, FR-23.23 to 22.25): a second register for the same room, entered by explicit choice.
+ * Pressure mode (spec 6.11, FR-23.23 to 23.25): a second register for the same room, entered by explicit choice.
  *
  * **Pressure is scripted, not earned.** Which cue fires and when comes only from the persona's `pressure` block and a
  * schedule seeded per session. Nothing here takes a score, an ability estimate or anything about the student's face,
