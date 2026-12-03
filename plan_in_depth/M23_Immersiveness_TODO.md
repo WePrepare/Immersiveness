@@ -1,16 +1,16 @@
-# M22 — TODO · Immersiveness (the Presence Layer)
+# M23 — TODO · Immersiveness (the Presence Layer)
 
-> **Completion: 40%** — 3 of 25 requirements are done (FR-22.6, 22.11, 22.12), 14 are partly done and 8 are not started. Logic only: nothing real feeds it yet (see §1).
+> **Completion: 40%** — 3 of 25 requirements are done (FR-23.6, 22.11, 22.12), 14 are partly done and 8 are not started. Logic only: nothing real feeds it yet (see §1).
 >
 > _Method: `(met + ½ × partial) ÷ total`, counted from the requirement rows in §2, 2026-12-03 — the same measure the other modules use._
 
-Task list for taking **M22 — Immersiveness** to 100% of [M22_Immersiveness.md](M22_Immersiveness.md).
+Task list for taking **M23 — Immersiveness** to 100% of [M23_Immersiveness.md](M23_Immersiveness.md).
 
 > **This is the branch that holds the plan.** The `todo` branch carries the
 > spec and this list and nothing else, so the module's own history stays
 > about its code. Sync it here when something lands.
 
-> **Read this first when starting a session on M22.** It is the running state of
+> **Read this first when starting a session on M23.** It is the running state of
 > the module: what is done, what is next, and what is deliberately deferred.
 > Update it as things land — a stale list is worse than no list, because the
 > next session trusts it.
@@ -29,13 +29,14 @@ reviewed it. Before any code:
 
 - ⬜ Team reads §2.2 (what must never happen) and §15 (open decisions) and
   answers the open decisions. §15.1 was answered the same day: pressure is
-  allowed, as an opt-in mode (spec §6.11, FR-22.23 to 25).
+  allowed, as an opt-in mode (spec §6.11, FR-23.23 to 25).
 - ⬜ M06's owner agrees to carry out the three pressure cues (`long_silence`,
   `quick_follow_up`, `cut_in`) — the mode is half M06's work.
 - ⬜ Guide is told the module exists and that §12's presence study needs real
   students.
-- ⬜ M22 is entered in the master plan, the port table (8122 / 5222) and the
-  platform shell's module list.
+- 🟡 M23 is in the port table (8123 / 5223, every `PORTS.txt` copy, 2026-12-03); the
+  master plan and the platform shell's module list still need it. It called itself M22
+  until 2026-12-03: M22 is Follow Your Goal.
 
 ---
 
@@ -49,7 +50,7 @@ top of this section.**
   listens (nods now and then) and thinks (glances down and aside), M06's
   `PanelView` already lays the panel out as a call, and the student's tile
   already opens the camera as a private preview. `Avatar_Lab/demo/src/liveliness.ts`
-  is the pattern for the director: pure, clock-injected, tested. M22 adds the
+  is the pattern for the director: pure, clock-injected, tested. M23 adds the
   loop from the student back to the faces; it does not rebuild the faces.
 - **Not yet scouted:** published work on gaze-contingent virtual interviewers
   and on social-presence questionnaires. The literature figures in the spec
@@ -74,31 +75,31 @@ top of this section.**
 
 | ID | Requirement | P | State |
 |---|---|---|---|
-| FR-22.1 | Sensor in a Web Worker, on device, ≤ 15 fps | P0 | ⬜ |
-| FR-22.2 | Opt-in with an equal "just the preview" choice | P0 | 🟡 |
-| FR-22.3 | Coarse attention target per frame | P0 | 🟡 |
-| FR-22.4 | Implicit calibration, explicit fallback, head-only path | P0 | 🟡 |
-| FR-22.5 | Quality gating to `unknown` | P0 | 🟡 |
-| FR-22.6 | Pure, clock-injected director | P0 | ✅ |
-| FR-22.7 | Directed gaze on `TalkingHead` | P0 | ⬜ |
-| FR-22.8 | Mutual gaze with human timing | P0 | 🟡 |
-| FR-22.9 | Panel gaze | P0 | 🟡 |
-| FR-22.10 | Away handling | P0 | 🟡 |
-| FR-22.11 | Reaction whitelist | P0 | ✅ |
-| FR-22.12 | No feeling inference; shared forbidden-terms check | P0 | ✅ |
-| FR-22.13 | Degradation ladder; heads have priority | P0 | 🟡 |
-| FR-22.14 | Kill switch, flags, reduced motion, "keep it simple" | P0 | 🟡 |
-| FR-22.15 | In-memory bus; nothing stored in practice; nothing to M18 | P0 | 🟡 |
-| FR-22.16 | Backchannel nods | P1 | 🟡 |
-| FR-22.17 | Head-coupled depth | P1 | ⬜ |
-| FR-22.18 | Placed voices | P1 | ⬜ |
-| FR-22.19 | Room tone; entry and exit ritual | P1 | ⬜ |
-| FR-22.20 | Focus mode | P1 | ⬜ |
-| FR-22.21 | Presence questionnaire and study flag | P1 | ⬜ |
-| FR-22.22 | Spoken backchannels; note-taking glance | P2 | ⬜ |
-| FR-22.23 | Pressure mode, opt-in per session | P1 | 🟡 |
-| FR-22.24 | Pressure cues scripted, never from scores or the face | P1 | 🟡 |
-| FR-22.25 | "Ease off" control and the closing line | P1 | 🟡 |
+| FR-23.1 | Sensor in a Web Worker, on device, ≤ 15 fps | P0 | ⬜ |
+| FR-23.2 | Opt-in with an equal "just the preview" choice | P0 | 🟡 |
+| FR-23.3 | Coarse attention target per frame | P0 | 🟡 |
+| FR-23.4 | Implicit calibration, explicit fallback, head-only path | P0 | 🟡 |
+| FR-23.5 | Quality gating to `unknown` | P0 | 🟡 |
+| FR-23.6 | Pure, clock-injected director | P0 | ✅ |
+| FR-23.7 | Directed gaze on `TalkingHead` | P0 | ⬜ |
+| FR-23.8 | Mutual gaze with human timing | P0 | 🟡 |
+| FR-23.9 | Panel gaze | P0 | 🟡 |
+| FR-23.10 | Away handling | P0 | 🟡 |
+| FR-23.11 | Reaction whitelist | P0 | ✅ |
+| FR-23.12 | No feeling inference; shared forbidden-terms check | P0 | ✅ |
+| FR-23.13 | Degradation ladder; heads have priority | P0 | 🟡 |
+| FR-23.14 | Kill switch, flags, reduced motion, "keep it simple" | P0 | 🟡 |
+| FR-23.15 | In-memory bus; nothing stored in practice; nothing to M18 | P0 | 🟡 |
+| FR-23.16 | Backchannel nods | P1 | 🟡 |
+| FR-23.17 | Head-coupled depth | P1 | ⬜ |
+| FR-23.18 | Placed voices | P1 | ⬜ |
+| FR-23.19 | Room tone; entry and exit ritual | P1 | ⬜ |
+| FR-23.20 | Focus mode | P1 | ⬜ |
+| FR-23.21 | Presence questionnaire and study flag | P1 | ⬜ |
+| FR-23.22 | Spoken backchannels; note-taking glance | P2 | ⬜ |
+| FR-23.23 | Pressure mode, opt-in per session | P1 | 🟡 |
+| FR-23.24 | Pressure cues scripted, never from scores or the face | P1 | 🟡 |
+| FR-23.25 | "Ease off" control and the closing line | P1 | 🟡 |
 
 ---
 
@@ -123,14 +124,14 @@ they come first:
 
 | ID | Gate | State |
 |---|---|---|
-| AC-22.1 | Nothing leaves the browser in practice mode | ⬜ |
-| AC-22.2 | No cue outside the whitelist; no line mentions gaze | ⬜ |
-| AC-22.3 | Nothing flows to M18 | ⬜ |
-| AC-22.4 | Sensor off = at least today's room | ⬜ |
-| AC-22.5 | Forbidden-terms grep = 0 | ⬜ |
-| AC-22.12 | Pressure cues independent of scores; mode never starts unasked | ⬜ |
+| AC-23.1 | Nothing leaves the browser in practice mode | ⬜ |
+| AC-23.2 | No cue outside the whitelist; no line mentions gaze | ⬜ |
+| AC-23.3 | Nothing flows to M18 | ⬜ |
+| AC-23.4 | Sensor off = at least today's room | ⬜ |
+| AC-23.5 | Forbidden-terms grep = 0 | ⬜ |
+| AC-23.12 | Pressure cues independent of scores; mode never starts unasked | ⬜ |
 
-The seven measured targets (AC-22.6 to AC-22.11, and AC-22.13) need the accuracy run and the
+The seven measured targets (AC-23.6 to AC-23.11, and AC-23.13) need the accuracy run and the
 presence study; none can be claimed before then.
 
 ---
@@ -140,4 +141,4 @@ presence study; none can be claimed before then.
 - Pressure assigned by anyone other than the student (§15.1).
 - Showing the student their own attention data (§15.5) — M12's, if anyone's.
 - GD Arena integration — after the interview room works.
-- Phones: the sensor stays off there (EC-22.10).
+- Phones: the sensor stays off there (EC-23.10).

@@ -1,9 +1,9 @@
-# M22 — Immersiveness (the Presence Layer)
+# M23 — Immersiveness (the Presence Layer)
 
 > **Master plan reference:** none yet — proposed 2026-11-13, to be added · **Phase:** 3 · **Owner:** to assign · **Depends on:** M06 (the room), M11 (voices, faces, turn-taking), `@ai/core` (`TalkingHead`) · **Shares a sensor with:** M12 · **Feeds:** M06, M12, GD Arena · **Never feeds:** M18
 > *"Observing eyes — where the student is looking — and much more, to give a real feel."* This is that module.
 
-**Status of this document.** Drafted in one pass from the team's two-line brief and a read of M06, M11, M12, M18 and `@ai/core`. Every design choice below that the team did not state is this draft's call, and the ones worth arguing about are collected in §15. **2026-11-13, decided by the team:** the room may show pressure, as an opt-in mode (§6.11). The module number M22 is the next free one: M20 is Course Viva and M21 is Rovix.
+**Status of this document.** Drafted in one pass from the team's two-line brief and a read of M06, M11, M12, M18 and `@ai/core`. Every design choice below that the team did not state is this draft's call, and the ones worth arguing about are collected in §15. **2026-11-13, decided by the team:** the room may show pressure, as an opt-in mode (§6.11). The module number M23 is the next free one: M20 is Course Viva and M21 is Rovix.
 
 **Numbers.** Following `docs/ALGORITHMS.md`, every number carries a label: **[chosen]** is a starting value to tune, **[literature]** is a published figure quoted from memory and must be checked against the source before it is cited anywhere, **[measured]** is ours. Nothing here is measured yet.
 
@@ -11,7 +11,7 @@
 
 ## 1. In one paragraph
 
-A real interview is two-way: the panel sees you, and behaves as if it does. Today the room has faces that talk, listen and think (M06 + M11), but they would behave identically if the student left the chair. M22 closes that loop. A small sensor in the browser turns the camera and microphone into a handful of plain facts — *is the student there, which interviewer are they looking at, are they speaking* — and a director turns those facts into the things a courteous panel does: the person you look at looks back, the others watch whoever is speaking, a nod lands in your pause, the interviewer waits when you step away. Around that sit the things that make a room a room: depth, voices that come from where the faces are, a way in and a way out. It measures behaviour only, runs on the student's device, stores nothing in practice mode, and never tells a student where to look.
+A real interview is two-way: the panel sees you, and behaves as if it does. Today the room has faces that talk, listen and think (M06 + M11), but they would behave identically if the student left the chair. M23 closes that loop. A small sensor in the browser turns the camera and microphone into a handful of plain facts — *is the student there, which interviewer are they looking at, are they speaking* — and a director turns those facts into the things a courteous panel does: the person you look at looks back, the others watch whoever is speaking, a nod lands in your pause, the interviewer waits when you step away. Around that sit the things that make a room a room: depth, voices that come from where the faces are, a way in and a way out. It measures behaviour only, runs on the student's device, stores nothing in practice mode, and never tells a student where to look.
 
 ---
 
@@ -37,12 +37,12 @@ The first four need the sensor. The last two do not, and are shipped to everyone
 
 1. **The room comments on the student's eyes.** No "please look at the camera", no interviewer line that mentions looking, ever. A real panel does not say it, and a machine saying it turns practice into surveillance. Where the student looked is M12's to report afterwards, as an observation.
 2. **A face stares.** Unbroken eye contact reads as threat within seconds. Every gaze has a maximum hold and an aversion.
-3. **A reaction leaks a judgement.** In the standard room there is no frown, no sigh, no glance at a colleague. In pressure mode (§6.11) the panel is cooler and harder, but its behaviour is scripted by the persona and a seeded schedule and is never a response to how good the answer was, because M22 has no basis to judge and M06's design is that no score leaks into the room.
+3. **A reaction leaks a judgement.** In the standard room there is no frown, no sigh, no glance at a colleague. In pressure mode (§6.11) the panel is cooler and harder, but its behaviour is scripted by the persona and a seeded schedule and is never a response to how good the answer was, because M23 has no basis to judge and M06's design is that no score leaks into the room.
 4. **The room gets worse to feel real.** If the sensor costs the faces their frame rate, immersion went down, not up.
 
 ### 2.3 The consent moment
 
-The camera tile in M06 today promises "a preview for you alone". M22 changes what the camera does, so it changes the promise, once, at the moment the student turns the camera on:
+The camera tile in M06 today promises "a preview for you alone". M23 changes what the camera does, so it changes the promise, once, at the moment the student turns the camera on:
 
 ```
 ┌──────────────────────────────────────────────────────────────┐
@@ -81,9 +81,9 @@ Both buttons carry equal weight. The answer is remembered per device and changea
 
 ### 3.1 The seven traps
 
-**Trap 1 — Believing webcam gaze is precise.** Appearance-based gaze from a laptop camera is good to a few degrees at best, which is 100–200 px on a laptop screen **[literature]**, and worse with glasses or bad light. *Counter: M22 never uses a gaze point. It classifies gaze into a few large regions (§6.2), each a whole interviewer tile, with hysteresis. Anything finer is refused by design.*
+**Trap 1 — Believing webcam gaze is precise.** Appearance-based gaze from a laptop camera is good to a few degrees at best, which is 100–200 px on a laptop screen **[literature]**, and worse with glasses or bad light. *Counter: M23 never uses a gaze point. It classifies gaze into a few large regions (§6.2), each a whole interviewer tile, with hysteresis. Anything finer is refused by design.*
 
-**Trap 2 — Confusing "looking at the interviewer" with "looking at the camera".** On a call these are different directions. M12's eye-contact figure is about the camera, because that is what a remote panel perceives. M22's is about the tile, because that is what the student experiences. *Counter: two named quantities, never merged, and the difference is stated in both specs.*
+**Trap 2 — Confusing "looking at the interviewer" with "looking at the camera".** On a call these are different directions. M12's eye-contact figure is about the camera, because that is what a remote panel perceives. M23's is about the tile, because that is what the student experiences. *Counter: two named quantities, never merged, and the difference is stated in both specs.*
 
 **Trap 3 — A calibration step that kills the mood.** Chasing five dots before an interview is the opposite of immersion. *Counter: the panel's greeting is the calibration (§6.3). The student looks at each interviewer as they say hello, which is what they would do anyway.*
 
@@ -93,7 +93,7 @@ Both buttons carry equal weight. The answer is remembered per device and changea
 
 **Trap 6 — Two modules, two MediaPipe instances.** M12 plans the same Face Landmarker. Running it twice halves the frame budget. *Counter: one sensor, built here, living in `@ai/core`, with M12 as a second subscriber (§5, §15.2).*
 
-**Trap 7 — The layer becoming a proctor.** The same signals could be read as integrity evidence. The moment they are, students stop turning the camera on in practice. *Counter: M22 emits nothing to M18, stores nothing in practice mode, and that is an architectural test (AC-22.3).*
+**Trap 7 — The layer becoming a proctor.** The same signals could be read as integrity evidence. The moment they are, students stop turning the camera on in practice. *Counter: M23 emits nothing to M18, stores nothing in practice mode, and that is an architectural test (AC-23.3).*
 
 ### 3.2 The non-obvious hard parts
 
@@ -109,31 +109,31 @@ Both buttons carry equal weight. The answer is remembered per device and changea
 
 | ID | Requirement | Priority |
 |---|---|---|
-| FR-22.1 | Presence sensor runs in a Web Worker on the student's device, at most 15 fps; no frame or landmark leaves the browser | P0 |
-| FR-22.2 | Opt-in per device with an equal-weight "just the preview" choice; one-click off; the room is fully usable without it | P0 |
-| FR-22.3 | Classify attention per frame into a coarse target: a panelist, self, workspace, off-screen, away, or unknown | P0 |
-| FR-22.4 | Calibrate implicitly during the panel greeting; explicit fallback; without calibration fall back to head-pose-only targets | P0 |
-| FR-22.5 | Quality gating: poor light, framing or frame rate yields `unknown`, never a guess | P0 |
-| FR-22.6 | One pure, clock-injected director maps room state and presence to cues | P0 |
-| FR-22.7 | `TalkingHead` accepts a directed gaze; eyes lead, head follows | P0 |
-| FR-22.8 | Mutual gaze with a human delay, a bounded hold and an aversion | P0 |
-| FR-22.9 | Panel gaze: non-speaking panelists watch the speaker, and watch the student while the student answers | P0 |
-| FR-22.10 | Away handling: the next interviewer line is held while the student is away, with at most one neutral spoken line | P0 |
-| FR-22.11 | Reaction whitelist: only cues in §6.4 exist; none references the student's gaze, and none expresses a judgement | P0 |
-| FR-22.12 | No inference of feeling, personality or honesty; shares M12's forbidden-terms check | P0 |
-| FR-22.13 | Degradation ladder driven by measured frame time; the heads' frame rate has priority over the sensor | P0 |
-| FR-22.14 | Kill switch and per-feature flags; honours `prefers-reduced-motion` and a student "keep it simple" setting | P0 |
-| FR-22.15 | Presence states offered on one typed, in-memory bus; nothing stored or sent in practice mode; nothing to M18 ever | P0 |
-| FR-22.16 | Backchannel nods timed to the student's speech pauses (microphone only; works without a camera) | P1 |
-| FR-22.17 | Head-coupled depth: the view into the room shifts slightly with the student's head | P1 |
-| FR-22.18 | Placed voices: each interviewer's voice comes from the side of the screen their tile is on | P1 |
-| FR-22.19 | Room tone, and an entry and exit ritual | P1 |
-| FR-22.20 | Focus mode: the room full-screen, page chrome hidden | P1 |
-| FR-22.21 | Presence questionnaire and an on/off study flag, for the evaluation in §12 | P1 |
-| FR-22.22 | Spoken backchannels ("mm-hm") and a note-taking glance | P2 |
-| FR-22.23 | Pressure mode: an opt-in room register with a cooler, harder panel, chosen per session and never the default | P1 |
-| FR-22.24 | Pressure cues come from the persona and a seeded schedule only; never from the answer's evaluation, and never from the student's face | P1 |
-| FR-22.25 | "Ease off" control in the room returns to the standard register at once; a closing line says the pressure was scripted | P1 |
+| FR-23.1 | Presence sensor runs in a Web Worker on the student's device, at most 15 fps; no frame or landmark leaves the browser | P0 |
+| FR-23.2 | Opt-in per device with an equal-weight "just the preview" choice; one-click off; the room is fully usable without it | P0 |
+| FR-23.3 | Classify attention per frame into a coarse target: a panelist, self, workspace, off-screen, away, or unknown | P0 |
+| FR-23.4 | Calibrate implicitly during the panel greeting; explicit fallback; without calibration fall back to head-pose-only targets | P0 |
+| FR-23.5 | Quality gating: poor light, framing or frame rate yields `unknown`, never a guess | P0 |
+| FR-23.6 | One pure, clock-injected director maps room state and presence to cues | P0 |
+| FR-23.7 | `TalkingHead` accepts a directed gaze; eyes lead, head follows | P0 |
+| FR-23.8 | Mutual gaze with a human delay, a bounded hold and an aversion | P0 |
+| FR-23.9 | Panel gaze: non-speaking panelists watch the speaker, and watch the student while the student answers | P0 |
+| FR-23.10 | Away handling: the next interviewer line is held while the student is away, with at most one neutral spoken line | P0 |
+| FR-23.11 | Reaction whitelist: only cues in §6.4 exist; none references the student's gaze, and none expresses a judgement | P0 |
+| FR-23.12 | No inference of feeling, personality or honesty; shares M12's forbidden-terms check | P0 |
+| FR-23.13 | Degradation ladder driven by measured frame time; the heads' frame rate has priority over the sensor | P0 |
+| FR-23.14 | Kill switch and per-feature flags; honours `prefers-reduced-motion` and a student "keep it simple" setting | P0 |
+| FR-23.15 | Presence states offered on one typed, in-memory bus; nothing stored or sent in practice mode; nothing to M18 ever | P0 |
+| FR-23.16 | Backchannel nods timed to the student's speech pauses (microphone only; works without a camera) | P1 |
+| FR-23.17 | Head-coupled depth: the view into the room shifts slightly with the student's head | P1 |
+| FR-23.18 | Placed voices: each interviewer's voice comes from the side of the screen their tile is on | P1 |
+| FR-23.19 | Room tone, and an entry and exit ritual | P1 |
+| FR-23.20 | Focus mode: the room full-screen, page chrome hidden | P1 |
+| FR-23.21 | Presence questionnaire and an on/off study flag, for the evaluation in §12 | P1 |
+| FR-23.22 | Spoken backchannels ("mm-hm") and a note-taking glance | P2 |
+| FR-23.23 | Pressure mode: an opt-in room register with a cooler, harder panel, chosen per session and never the default | P1 |
+| FR-23.24 | Pressure cues come from the persona and a seeded schedule only; never from the answer's evaluation, and never from the student's face | P1 |
+| FR-23.25 | "Ease off" control in the room returns to the standard register at once; a closing line says the pressure was scripted | P1 |
 
 25 requirements: 15 P0, 9 P1, 1 P2.
 
@@ -141,7 +141,7 @@ Both buttons carry equal weight. The answer is remembered per device and changea
 
 ## 5. Architecture and data contracts
 
-Everything runs in the browser. M22 has **no backend** in v1 (§15.4).
+Everything runs in the browser. M23 has **no backend** in v1 (§15.4).
 
 ```
  camera ─► PresenceSensor (Web Worker, MediaPipe Face Landmarker)
@@ -154,7 +154,7 @@ Everything runs in the browser. M22 has **no backend** in v1 (§15.4).
  (M06: who     │  RoomCues, per frame
   speaks,      ├─► TalkingHead  lookAt / nod / attentive      (@ai/core)
   whose turn)  ├─► room audio   pan, room tone                 (@ai/core voice)
-               ├─► room view    depth offset, focus mode       (M22 components)
+               ├─► room view    depth offset, focus mode       (M23 components)
                └─► M06          hold_line / release_line
            PresenceState ─► in-memory bus ─► M12 (second subscriber, when built)
 ```
@@ -350,19 +350,19 @@ Real panels are not always warm. Some interviews are run cold on purpose, and a 
 
 | Behaviour | Standard | Pressure | Carried out by |
 |---|---|---|---|
-| Nods while the student speaks | Offered at pauses | Rare: probability × 0.2 **[chosen]** | M22 |
-| Face while listening | Slight brow lift with attention | Still; no brow lift | M22 |
-| Mutual gaze | Returns your look, then averts | Holds longer (up to 5 s **[chosen]**), or looks down at notes instead | M22 |
-| Note-taking glance | Occasional | Frequent, including mid-answer | M22 |
-| Panel gaze | Watches the speaker | Sometimes looks at a colleague while the student speaks | M22 |
+| Nods while the student speaks | Offered at pauses | Rare: probability × 0.2 **[chosen]** | M23 |
+| Face while listening | Slight brow lift with attention | Still; no brow lift | M23 |
+| Mutual gaze | Returns your look, then averts | Holds longer (up to 5 s **[chosen]**), or looks down at notes instead | M23 |
+| Note-taking glance | Occasional | Frequent, including mid-answer | M23 |
+| Panel gaze | Watches the speaker | Sometimes looks at a colleague while the student speaks | M23 |
 | Silence after an answer | A beat | Left to hang, 3–6 s **[chosen]** | M06, on a `long_silence` cue |
 | Follow-ups | After a beat | Immediate | M06, on `quick_follow_up` |
 | Interjection | None | The interviewer may cut in on a long answer | M06 + M11 barge-in, on `cut_in` |
-| Away handling | Waits, "Take your time" | Waits, says nothing | M22 |
-| Clock | Hidden or quiet | A wall clock in the room | M22 component |
+| Away handling | Waits, "Take your time" | Waits, says nothing | M23 |
+| Clock | Hidden or quiet | A wall clock in the room | M23 component |
 | Entry | Greeting round | Shorter; one panelist speaks | M06 |
 
-**The rule that makes it safe to build: pressure is scripted, not earned.** Which cue fires and when comes from the persona file (how cold this interviewer is) and a schedule seeded per session. It does not read M13's scores, M05's ability estimate, or anything about the student's face beyond the attention target the standard room already uses. A strong answer and a weak one get the same cold room. This keeps M06's no-leak rule intact, means M22 still judges nothing, and is honest: a real stress interview is also a script.
+**The rule that makes it safe to build: pressure is scripted, not earned.** Which cue fires and when comes from the persona file (how cold this interviewer is) and a schedule seeded per session. It does not read M13's scores, M05's ability estimate, or anything about the student's face beyond the attention target the standard room already uses. A strong answer and a weak one get the same cold room. This keeps M06's no-leak rule intact, means M23 still judges nothing, and is honest: a real stress interview is also a script.
 
 **Limits that hold in pressure mode too.**
 - No interviewer line mentions where the student is looking (§2.2, item 1).
@@ -370,7 +370,7 @@ Real panels are not always warm. Some interviews are run cold on purpose, and a 
 - No mockery, raised voices, or personal remarks. The pressure is in pace, silence and coolness. What the interviewers *say* stays M06's, under its own guards.
 - At most one `cut_in` per answer and three per session **[chosen]**.
 
-**Getting out.** An "Ease off" control stays visible in the room. One click returns to the standard register from the next frame, with no remark from the panel and no mark on the session. The session's close always includes one line from M22, outside the interviewers' voices: the panel was asked to be tough in this session, and its manner was not a response to the answers.
+**Getting out.** An "Ease off" control stays visible in the room. One click returns to the standard register from the next frame, with no remark from the panel and no mark on the session. The session's close always includes one line from M23, outside the interviewers' voices: the panel was asked to be tough in this session, and its manner was not a response to the answers.
 
 **Persona files.** Each interviewer gains a `pressure` block: a coolness level (0–1) scaling the table above, and which of the three M06 cues that persona uses. A persona without the block behaves in the standard register even in pressure mode, so the panel can mix.
 
@@ -383,8 +383,8 @@ Real panels are not always warm. Some interviews are run cold on purpose, and a 
 | Module | Direction | What |
 |---|---|---|
 | `@ai/core` | changes needed | `presence/` (sensor, estimator, bus); `TalkingHead` gains `lookAt`, `nod`, `attentive`, `depth`; voice gains a per-speaker panner |
-| M06 | M06 imports M22 | `useRoomPresence`; passes cues to `PanelView`; honours `holdLine`; hosts the consent card on the student's tile; lobby and close |
-| M11 | M22 reads | Who is speaking; the student-is-speaking decision; face frames (untouched — gaze is layered on, as `Liveliness` does) |
+| M06 | M06 imports M23 | `useRoomPresence`; passes cues to `PanelView`; honours `holdLine`; hosts the consent card on the student's tile; lobby and close |
+| M11 | M23 reads | Who is speaking; the student-is-speaking decision; face frames (untouched — gaze is layered on, as `Liveliness` does) |
 | M12 | M12 subscribes later | The same `PresenceFrame` stream, for its own features. M12's eye-contact figure stays camera-based and needs its own explicit calibration |
 | M18 | none | By rule. If proctored mode ever wants presence signals, it takes them from M12 under its own consent, not from here |
 | GD Arena | later | Same sensor and director; "who is the student addressing" matters even more among peers |
@@ -397,7 +397,7 @@ Real panels are not always warm. Some interviews are run cold on purpose, and a 
 **Components:** `PresenceConsentCard` · `Lobby` · `RoomFocusMode` · `PresenceNote` (the "I can't see you clearly" line on the student's tile) · `PresenceSettings` (respond / preview, keep it simple, room tone) · `PresenceQuestionnaire` · `PresenceDebugOverlay` (development only: the fitted regions, the current target, the cue stream).
 
 **Rules:**
-1. Nothing M22 adds may cover the question or the answer box.
+1. Nothing M23 adds may cover the question or the answer box.
 2. No indicator shows the student where the system thinks they are looking, outside the debug overlay. Seeing it would make them perform for it.
 3. The student's tile says, in words, which mode is on: "The panel can respond to you" or "Only you see this".
 4. Every feature has a way off that does not turn off the others.
@@ -409,26 +409,26 @@ Real panels are not always warm. Some interviews are run cold on purpose, and a 
 
 | ID | Case | Behaviour |
 |---|---|---|
-| EC-22.1 | No camera, or "just the preview" | Non-sensor defaults; nods, placed voices, room tone, ritual still work |
-| EC-22.2 | Calibration fails | `head_only`; per-panelist mutual gaze off, panel gaze and away handling on |
-| EC-22.3 | Backlit or dark | `unknown`; note on the tile after 20 s |
-| EC-22.4 | Glasses with glare | Eye direction unreliable → `head_only` for the session |
-| EC-22.5 | Second monitor; the student reads the JD there | `offscreen`, which triggers nothing. Only `away` holds a line |
-| EC-22.6 | Student looks down to write notes or code | `workspace` or `offscreen`; heads keep their defaults; no reaction |
-| EC-22.7 | Two faces in frame | Nearest and largest face is the student; no cue changes; nothing is recorded |
-| EC-22.8 | Student leaves mid-answer | Nothing from M22; M06's existing silence handling applies |
-| EC-22.9 | Window resized or tiles swap | Regions re-read from layout on the next frame |
-| EC-22.10 | Phone | Sensor off by default (small tiles make regions meaningless); depth off; ritual and nods on |
-| EC-22.11 | Low-end laptop | The ladder (§6.10) |
-| EC-22.12 | `prefers-reduced-motion` | Depth off, head turns shortened, nods kept |
-| EC-22.13 | Student has a visual impairment, strabismus or nystagmus, or does not make eye contact | "Keep it simple" turns off all gaze-contingent behaviour; heads then use the fixed defaults, which never depend on the student's eyes |
-| EC-22.14 | Tab hidden | Sensor paused; `unknown`; nothing held |
-| EC-22.15 | Camera turned off mid-session | Immediate `unknown`; worker stopped; no penalty and no remark |
-| EC-22.16 | Pressure mode with no camera | Works: everything in §6.11 except the gaze rows is driven by room state and the schedule |
-| EC-22.17 | Student goes silent for long in pressure mode | No escalation. After 20 s **[chosen]** of silence the "Ease off" control is highlighted once; M06's own silence handling applies |
-| EC-22.18 | M11 barge-in unavailable | `cut_in` is dropped; the rest of the mode runs |
+| EC-23.1 | No camera, or "just the preview" | Non-sensor defaults; nods, placed voices, room tone, ritual still work |
+| EC-23.2 | Calibration fails | `head_only`; per-panelist mutual gaze off, panel gaze and away handling on |
+| EC-23.3 | Backlit or dark | `unknown`; note on the tile after 20 s |
+| EC-23.4 | Glasses with glare | Eye direction unreliable → `head_only` for the session |
+| EC-23.5 | Second monitor; the student reads the JD there | `offscreen`, which triggers nothing. Only `away` holds a line |
+| EC-23.6 | Student looks down to write notes or code | `workspace` or `offscreen`; heads keep their defaults; no reaction |
+| EC-23.7 | Two faces in frame | Nearest and largest face is the student; no cue changes; nothing is recorded |
+| EC-23.8 | Student leaves mid-answer | Nothing from M23; M06's existing silence handling applies |
+| EC-23.9 | Window resized or tiles swap | Regions re-read from layout on the next frame |
+| EC-23.10 | Phone | Sensor off by default (small tiles make regions meaningless); depth off; ritual and nods on |
+| EC-23.11 | Low-end laptop | The ladder (§6.10) |
+| EC-23.12 | `prefers-reduced-motion` | Depth off, head turns shortened, nods kept |
+| EC-23.13 | Student has a visual impairment, strabismus or nystagmus, or does not make eye contact | "Keep it simple" turns off all gaze-contingent behaviour; heads then use the fixed defaults, which never depend on the student's eyes |
+| EC-23.14 | Tab hidden | Sensor paused; `unknown`; nothing held |
+| EC-23.15 | Camera turned off mid-session | Immediate `unknown`; worker stopped; no penalty and no remark |
+| EC-23.16 | Pressure mode with no camera | Works: everything in §6.11 except the gaze rows is driven by room state and the schedule |
+| EC-23.17 | Student goes silent for long in pressure mode | No escalation. After 20 s **[chosen]** of silence the "Ease off" control is highlighted once; M06's own silence handling applies |
+| EC-23.18 | M11 barge-in unavailable | `cut_in` is dropped; the rest of the mode runs |
 
-**EC-22.13 is not optional.** A room that rewards eye contact with warmth quietly penalises students who cannot or do not give it. The fixed defaults must be good enough that turning the sensor off costs nothing but the mutual-gaze effect.
+**EC-23.13 is not optional.** A room that rewards eye contact with warmth quietly penalises students who cannot or do not give it. The fixed defaults must be good enough that turning the sensor off costs nothing but the mutual-gaze effect.
 
 ---
 
@@ -441,7 +441,7 @@ Real panels are not always warm. Some interviews are run cold on purpose, and a 
 | Estimator produces a flapping target | Hysteresis; if still flapping, `head_only` | Nothing |
 | Director throws | Cues frozen to defaults; error logged | Faces behave as they do today |
 | Audio graph fails to build | Voices play unpanned, no room tone | Nothing |
-| `@ai/core` older than the gaze props | Feature-detect; M22 no-ops | Today's room |
+| `@ai/core` older than the gaze props | Feature-detect; M23 no-ops | Today's room |
 
 The rule across all of them: **the worst case is today's room.**
 
@@ -472,7 +472,7 @@ The rule across all of them: **the worst case is today's room.**
 
 **Robustness.** The ladder under CPU throttling: the speaking head stays at or above 24 fps.
 
-**The presence study [the acceptance criterion that matters].** Within-subject, each student does two short sessions, one with M22 on and one off, order counterbalanced. After each: a short presence questionnaire (social-presence items such as "It felt like the interviewers were aware of me", 1–7) plus one free-text question. Primary outcome: the paired difference in the social-presence score. Secondary: whether students say they would practise again, and M12's camera eye-contact figure with the layer on versus off (does a responsive panel change where students look?). Sample size to be set with `docs/sample_size_sim.py`, as for the M13 pilot. **No such study has been run; nothing in this document is evidence that the layer works.**
+**The presence study [the acceptance criterion that matters].** Within-subject, each student does two short sessions, one with M23 on and one off, order counterbalanced. After each: a short presence questionnaire (social-presence items such as "It felt like the interviewers were aware of me", 1–7) plus one free-text question. Primary outcome: the paired difference in the social-presence score. Secondary: whether students say they would practise again, and M12's camera eye-contact figure with the layer on versus off (does a responsive panel change where students look?). Sample size to be set with `docs/sample_size_sim.py`, as for the M13 pilot. **No such study has been run; nothing in this document is evidence that the layer works.**
 
 **Manual QA (10 min).** Enter through the lobby; look at each panelist during the greeting; in the interview, look at a listening panelist and confirm they look back and then look away; look at a second one; step out of frame before a question and confirm the wait and the single line; cover the camera and confirm the room carries on; switch to "just the preview" and confirm nothing reacts.
 
@@ -482,19 +482,19 @@ The rule across all of them: **the worst case is today's room.**
 
 | ID | Metric | Target |
 |---|---|---|
-| AC-22.1 **[GATE]** | No frame, landmark or presence state leaves the browser in practice mode | architectural test |
-| AC-22.2 **[GATE]** | No cue outside the whitelist; no interviewer line mentions the student's gaze | type test + grep |
-| AC-22.3 **[GATE]** | Nothing flows from M22 to M18 | architectural test |
-| AC-22.4 **[GATE]** | With the sensor off, the room is at least today's room | regression test against M06 |
-| AC-22.5 **[GATE]** | No feeling-inference terms in code or copy | CI grep = 0 |
-| AC-22.6 | Region accuracy, panelist vs panelist, full calibration | ≥ 85% |
-| AC-22.7 | Implicit calibration succeeds (reaches `full`) | ≥ 70% of panel sessions **[chosen]** |
-| AC-22.8 | Speaking-head frame rate with the layer on | ≥ 24 fps on the reference laptop |
-| AC-22.9 | Social-presence score, layer on vs off | higher, paired, pre-registered test |
-| AC-22.10 | Students who leave "respond to me" on after trying it | ≥ 70% **[chosen]** |
-| AC-22.11 | Reports of the panel feeling "creepy" or "staring" in free text, standard register | < 10% **[chosen]** |
-| AC-22.12 **[GATE]** | Pressure cues are independent of evaluation results, and the mode never starts without the student's explicit choice | seeded-schedule test + UI test |
-| AC-22.13 | Students who tried pressure mode and would use it again | ≥ 60% **[chosen]** |
+| AC-23.1 **[GATE]** | No frame, landmark or presence state leaves the browser in practice mode | architectural test |
+| AC-23.2 **[GATE]** | No cue outside the whitelist; no interviewer line mentions the student's gaze | type test + grep |
+| AC-23.3 **[GATE]** | Nothing flows from M23 to M18 | architectural test |
+| AC-23.4 **[GATE]** | With the sensor off, the room is at least today's room | regression test against M06 |
+| AC-23.5 **[GATE]** | No feeling-inference terms in code or copy | CI grep = 0 |
+| AC-23.6 | Region accuracy, panelist vs panelist, full calibration | ≥ 85% |
+| AC-23.7 | Implicit calibration succeeds (reaches `full`) | ≥ 70% of panel sessions **[chosen]** |
+| AC-23.8 | Speaking-head frame rate with the layer on | ≥ 24 fps on the reference laptop |
+| AC-23.9 | Social-presence score, layer on vs off | higher, paired, pre-registered test |
+| AC-23.10 | Students who leave "respond to me" on after trying it | ≥ 70% **[chosen]** |
+| AC-23.11 | Reports of the panel feeling "creepy" or "staring" in free text, standard register | < 10% **[chosen]** |
+| AC-23.12 **[GATE]** | Pressure cues are independent of evaluation results, and the mode never starts without the student's explicit choice | seeded-schedule test + UI test |
+| AC-23.13 | Students who tried pressure mode and would use it again | ≥ 60% **[chosen]** |
 
 ---
 
@@ -524,9 +524,9 @@ Day 3 is deliberately before the sensor is useful: panel gaze from room state al
 ## 15. Open decisions
 
 1. **Is "real" allowed to include pressure?** *Decided 2026-11-13: yes, as an opt-in mode (§6.11).* Still open inside it: whether a placement officer may assign a pressure session (this draft says only the student chooses), and whether M06 accepts the three cues it would have to carry out.
-2. **Who owns the sensor?** Proposal: built under this module, shipped in `@ai/core`, M12 subscribes. The alternative is M12 owns it and M22 waits, which stalls this module on one with no code.
+2. **Who owns the sensor?** Proposal: built under this module, shipped in `@ai/core`, M12 subscribes. The alternative is M12 owns it and M23 waits, which stalls this module on one with no code.
 3. **Does implicit calibration actually fit?** The collinear-tiles problem (§6.3) is real. Day 5 answers it; if the fit is poor, the fallback is the four-corner check for everyone, at some cost to the entry.
-4. **Any backend at all?** Proposal: none. Ports 8122 (backend) and 5222 (standalone demo) should be reserved in `PORTS.txt` regardless, with only 5222 used.
-5. **Does the student ever see their own presence data?** This draft says no: M22 shows nothing and stores nothing, and M12 is the place for after-session observations. Showing "you looked at Meghna 60% of the time" is M12's call, under M12's validity rules.
-6. **Module number and master-plan entry.** M22 is the next free number (M20 Course Viva, M21 Rovix); the master plan (`Phase1`), the port table and the platform shell's module list need the entry.
-7. **The 3D heads' licence and the `emotion` prop.** The upstream avatar library exposes an `emotion` prop (happy / sad / thinking). M22 does not use it, by FR-22.11; confirm nobody else wires it to a model's output.
+4. **Any backend at all?** Proposal: none. Ports 8123 (backend) and 5223 (standalone demo) should be reserved in `PORTS.txt` regardless, with only 5223 used.
+5. **Does the student ever see their own presence data?** This draft says no: M23 shows nothing and stores nothing, and M12 is the place for after-session observations. Showing "you looked at Meghna 60% of the time" is M12's call, under M12's validity rules.
+6. **Module number and master-plan entry.** Settled 2026-12-03: **M23**. M22 is Follow Your Goal (2026-11-13), which took the number first; this module called itself M22 until then. Ports 8123 / 5223 are in every `PORTS.txt`; the master plan (`Phase1`) and the platform shell's module list still need the entry.
+7. **The 3D heads' licence and the `emotion` prop.** The upstream avatar library exposes an `emotion` prop (happy / sad / thinking). M23 does not use it, by FR-23.11; confirm nobody else wires it to a model's output.
