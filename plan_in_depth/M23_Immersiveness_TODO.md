@@ -1,6 +1,6 @@
 # M23 — TODO · Immersiveness (the Presence Layer)
 
-> **Completion: 40%** — 3 of 25 requirements are done (FR-23.6, 22.11, 22.12), 14 are partly done and 8 are not started. Logic only: nothing real feeds it yet (see §1).
+> **Completion: 40%** — 3 of 25 requirements are done (FR-23.6, 23.11, 23.12), 14 are partly done and 8 are not started. Logic only: nothing real feeds it yet (see §1).
 >
 > _Method: `(met + ½ × partial) ÷ total`, counted from the requirement rows in §2, 2026-12-03 — the same measure the other modules use._
 
@@ -34,9 +34,12 @@ reviewed it. Before any code:
   `quick_follow_up`, `cut_in`) — the mode is half M06's work.
 - ⬜ Guide is told the module exists and that §12's presence study needs real
   students.
-- 🟡 M23 is in the port table (8123 / 5223, every `PORTS.txt` copy, 2026-12-03); the
-  master plan and the platform shell's module list still need it. It called itself M22
-  until 2026-12-03: M22 is Follow Your Goal.
+- ✅ M23 is in the port table (8123 / 5223, every `PORTS.txt` copy, 2026-12-03). It called
+  itself M22 until then: M22 is Follow Your Goal. The other two entries are not needed:
+  the master plan (`Phase1`) is the June plan and stops at M19 (M20 to M22 are not in it
+  either), and the shell's `module.json` lists the services start.bat runs and checks,
+  of which M23 has none in v1. M23 reaches the shell through `@ai/core` and M06's
+  `InterviewStage.tsx` (see "Needs from others" below).
 
 ---
 
