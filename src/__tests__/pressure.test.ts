@@ -23,7 +23,7 @@ describe("entry (spec 6.11)", () => {
     expect(pressureAvailable({ ...OPEN, tenantAllows: false })).toEqual({ ok: false, reason: "tenant" });
   });
 
-  it("AC-22.12: never starts without the student's explicit choice, and never when the door is closed", () => {
+  it("AC-23.12: never starts without the student's explicit choice, and never when the door is closed", () => {
     const pr = createPressure({ seed: "x", personas });
     expect(pr.active()).toBe(false);                                   // not the default
     expect(pr.start(false, OPEN)).toBe(false);
@@ -34,7 +34,7 @@ describe("entry (spec 6.11)", () => {
   });
 });
 
-describe("pressure is scripted, not earned (FR-22.24)", () => {
+describe("pressure is scripted, not earned (FR-23.24)", () => {
   it("the cue functions take no score: the same seed and turn always give the same cue", () => {
     const run = () => ["t1", "t2", "t3", "t4", "t5"].map((t) => started().afterAnswer(t));
     expect(run()).toEqual(run());
@@ -123,7 +123,7 @@ describe("the three M06 cues", () => {
   });
 });
 
-describe("getting out (FR-22.25)", () => {
+describe("getting out (FR-23.25)", () => {
   it("'Ease off' returns to the standard register at once, with no cue left behind", () => {
     const pr = started("e");
     for (let i = 0; i < 40; i++) pr.afterAnswer(`t${i}`);
@@ -143,7 +143,7 @@ describe("getting out (FR-22.25)", () => {
     expect(CLOSING_LINE).toMatch(/not a response to your answers/);
   });
 
-  it("EC-22.17: after 20 s of silence 'Ease off' is highlighted once, with no escalation", () => {
+  it("EC-23.17: after 20 s of silence 'Ease off' is highlighted once, with no escalation", () => {
     const pr = started("h");
     expect(pr.highlightEaseOff(19_000)).toBe(false);
     expect(pr.highlightEaseOff(20_000)).toBe(true);

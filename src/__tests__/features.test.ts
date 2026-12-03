@@ -23,8 +23,8 @@ describe("everything on", () => {
   });
 });
 
-describe("the kill switch and flags (FR-22.14)", () => {
-  it("the kill switch turns every feature off: the room is as it is without M22", () => {
+describe("the kill switch and flags (FR-23.14)", () => {
+  it("the kill switch turns every feature off: the room is as it is without M23", () => {
     const r = f({ killSwitch: true });
     expect(FEATURES.every((x) => r.on[x] === false)).toBe(true);
     expect(r.sensorOffReason).toBe("kill_switch");
@@ -56,7 +56,7 @@ describe("the kill switch and flags (FR-22.14)", () => {
   });
 });
 
-describe("consent (FR-22.2, EC-22.1)", () => {
+describe("consent (FR-23.2, EC-23.1)", () => {
   it("the camera stays off until the student has chosen: undecided is not a yes", () => {
     const r = f({ consent: "undecided" });
     expect(r.on.sensor).toBe(false);
@@ -81,12 +81,12 @@ describe("consent (FR-22.2, EC-22.1)", () => {
     const after = f({ cameraAvailable: false });
     expect(after.on.sensor).toBe(false);
     expect(after.sensorOffReason).toBe("no_camera");
-    expect(NO_CAMERA_NEEDED.every((x) => after.on[x] === before.on[x])).toBe(true);     // EC-22.15: no remark, no penalty
+    expect(NO_CAMERA_NEEDED.every((x) => after.on[x] === before.on[x])).toBe(true);     // EC-23.15: no remark, no penalty
   });
 });
 
 describe("devices and tabs", () => {
-  it("a phone: sensor and depth off by default, ritual and nods on (EC-22.10)", () => {
+  it("a phone: sensor and depth off by default, ritual and nods on (EC-23.10)", () => {
     const r = f({ device: "phone" });
     expect(r.on.sensor).toBe(false);
     expect(r.on.depth).toBe(false);
@@ -94,13 +94,13 @@ describe("devices and tabs", () => {
     expect(r.on.ritual && r.on.nods).toBe(true);
   });
 
-  it("a hidden tab pauses the sensor and brings it back with the tab (EC-22.14)", () => {
+  it("a hidden tab pauses the sensor and brings it back with the tab (EC-23.14)", () => {
     expect(f({ tabHidden: true }).sensorOffReason).toBe("tab_hidden");
     expect(f({ tabHidden: false }).on.sensor).toBe(true);
   });
 });
 
-describe("calibration (EC-22.2)", () => {
+describe("calibration (EC-23.2)", () => {
   it("head_only keeps panel gaze and away handling, and turns off per-panelist mutual gaze", () => {
     const r = f({ calibration: "head_only" });
     expect(r.on.mutualGaze).toBe(false);
@@ -112,7 +112,7 @@ describe("calibration (EC-22.2)", () => {
   });
 });
 
-describe("reduced motion (EC-22.12)", () => {
+describe("reduced motion (EC-23.12)", () => {
   it("depth off, head turns shortened, nods kept", () => {
     const r = f({ reducedMotion: true });
     expect(r.on.depth).toBe(false);
@@ -123,7 +123,7 @@ describe("reduced motion (EC-22.12)", () => {
   });
 });
 
-describe("'keep it simple' (EC-22.13)", () => {
+describe("'keep it simple' (EC-23.13)", () => {
   it("turns off everything that depends on the student's eyes or camera, and the camera itself", () => {
     const r = f({ keepItSimple: true });
     expect(r.on.sensor || r.on.mutualGaze || r.on.awayHandling || r.on.depth).toBe(false);
@@ -145,7 +145,7 @@ describe("'keep it simple' (EC-22.13)", () => {
   });
 });
 
-describe("the degradation ladder (FR-22.13)", () => {
+describe("the degradation ladder (FR-23.13)", () => {
   it("step 1 slows the sensor and drops depth; step 2 drops mutual gaze; step 3 turns the sensor off", () => {
     expect(f({ plan: PLANS[1] })).toMatchObject({ sensorFps: 8, on: { depth: false, mutualGaze: true, sensor: true } });
     expect(f({ plan: PLANS[2] })).toMatchObject({ sensorFps: 5, on: { mutualGaze: false, awayHandling: true } });

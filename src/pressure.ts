@@ -1,11 +1,11 @@
 import type { PressureCue } from "./types";
 
 /**
- * Pressure mode (spec 6.11, FR-22.23 to 22.25): a second register for the same room, entered by explicit choice.
+ * Pressure mode (spec 6.11, FR-23.23 to 22.25): a second register for the same room, entered by explicit choice.
  *
  * **Pressure is scripted, not earned.** Which cue fires and when comes only from the persona's `pressure` block and a
  * schedule seeded per session. Nothing here takes a score, an ability estimate or anything about the student's face,
- * so a strong answer and a weak one get the same cold room (FR-22.24, AC-22.12). That is a property of the function
+ * so a strong answer and a weak one get the same cold room (FR-23.24, AC-23.12). That is a property of the function
  * signatures below, and the tests check it.
  */
 export const PRESSURE = {
@@ -25,7 +25,7 @@ export const PRESSURE = {
   cutInAfterMs: [30_000, 60_000],
   maxCutInsPerAnswer: 1,
   maxCutInsPerSession: 3,
-  /** EC-22.17: after this long in silence the "Ease off" control is highlighted, once. */
+  /** EC-23.17: after this long in silence the "Ease off" control is highlighted, once. */
   highlightEaseOffAfterMs: 20_000,
 } as const;
 
@@ -104,7 +104,7 @@ export function createPressure(deps: PressureDeps) {
       used = true;
       return true;
     },
-    /** "Ease off": the standard register from the next frame, no remark, no mark (FR-22.25). */
+    /** "Ease off": the standard register from the next frame, no remark, no mark (FR-23.25). */
     easeOff() {
       active = false;
       pending = null;
@@ -159,7 +159,7 @@ export function createPressure(deps: PressureDeps) {
       return { panelist: others[Math.floor(hash01(deps.seed, id, slot, "who") * others.length)] };
     },
 
-    /** EC-22.17: true once, after a long silence, so the UI can highlight "Ease off". No escalation, no remark. */
+    /** EC-23.17: true once, after a long silence, so the UI can highlight "Ease off". No escalation, no remark. */
     highlightEaseOff(silentMs: number): boolean {
       if (!active || easeHighlighted || silentMs < PRESSURE.highlightEaseOffAfterMs) return false;
       easeHighlighted = true;

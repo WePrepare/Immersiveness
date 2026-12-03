@@ -1,5 +1,5 @@
 /**
- * Backchannel nods (spec 6.6, FR-22.16). Microphone only, so it works with the camera off. Pure and clock-injected.
+ * Backchannel nods (spec 6.6, FR-23.16). Microphone only, so it works with the camera off. Pure and clock-injected.
  *
  * A listening head may nod when the student has spoken for a while and then pauses briefly, the places where people
  * give such feedback. Chance is scaled by how attentive the head is, each head has a refractory period, and the heads

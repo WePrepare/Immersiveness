@@ -1,9 +1,9 @@
-# M22 — plan and TODO
+# M23 — plan and TODO
 
 This branch carries two files and nothing else:
 
-- `M22_Immersiveness.md` — the specification.
-- `M22_Immersiveness_TODO.md` — the running state: what is done, what is next, and
+- `M23_Immersiveness.md` — the specification.
+- `M23_Immersiveness_TODO.md` — the running state: what is done, what is next, and
   what is deliberately deferred.
 
 **Why a separate branch.** The module's own history should be about its code.

@@ -3,7 +3,7 @@ import { PRESSURE } from "./pressure";
 import type { PressureControl } from "./pressure";
 import type { HeadCue, LookAt, PresenceState, RoomCues, RoomSnapshot } from "./types";
 
-/** Time and chance are injected, so the director is a function of its inputs and every rule is a unit test (FR-22.6). */
+/** Time and chance are injected, so the director is a function of its inputs and every rule is a unit test (FR-23.6). */
 export interface DirectorDeps {
   now: () => number;
   random: () => number;
