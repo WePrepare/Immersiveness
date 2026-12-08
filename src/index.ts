@@ -13,3 +13,5 @@ export { CALIBRATION, cornerTargets, createCalibrator, gazeFeature, middleFeatur
 export type { CalibrationReason, CalibrationSource, CalibrationStatus } from "./calibration";
 export type { DirectorDeps } from "./director";
 export * from "./types";
+export { createPanelGaze } from "./panelGaze";
+export type { GazeDirection } from "./panelGaze";
