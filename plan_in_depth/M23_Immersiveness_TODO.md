@@ -66,7 +66,7 @@ top of this section.**
 
 | | |
 |---|---|
-| Status | **Started, logic only** (2026-11-14). In this repo: data contracts, the attention estimator, the calibrator (implicit fit, four-corner fallback, refinement), pressure mode (`pressure.ts`: entry gate, seeded cues, persona coolness, ease off, closing line; the director's cold register: stiller face, notes glances, longer holds, 0.2x nods, silent away handling), backchannel nods (mic-only, at pauses; `RoomSnapshot.studentSpeaking` must come from M11 `useTurnTaking`), the degradation ladder (steps down on the speaking head's frame rate, never back up), and the director (mutual gaze, staggered panel gaze, away handling). 118 tests pass; typecheck clean. **Tested on scripted frames and a simulated person only: no real camera, no sensor, no `TalkingHead` props, no hook, no consent card.** On the simulated person the region accuracy stays above 85% up to about 3 degrees of per-frame gaze noise and drops to 74% at 4 and 48% at 6; real webcam noise is unmeasured. 🟡 below = logic built, nothing real feeds it. |
+| Status | **Started, logic only** (2026-11-14). In this repo: data contracts, the attention estimator, the calibrator (implicit fit, four-corner fallback, refinement), pressure mode (`pressure.ts`: entry gate, seeded cues, persona coolness, ease off, closing line; the director's cold register: stiller face, notes glances, longer holds, 0.2x nods, silent away handling), backchannel nods (mic-only, at pauses; `RoomSnapshot.studentSpeaking` must come from M11 `useTurnTaking`), the degradation ladder (steps down on the speaking head's frame rate, never back up), and the director (mutual gaze, staggered panel gaze, away handling). 123 tests pass; typecheck clean. Panel gaze is wired to real heads on branches (2026-12-09, see section 3), not merged. **Tested on scripted frames and a simulated person only: no real camera, no sensor, no consent card; of the `TalkingHead` props only `gaze` exists.** On the simulated person the region accuracy stays above 85% up to about 3 degrees of per-frame gaze noise and drops to 74% at 4 and 48% at 6; real webcam noise is unmeasured. 🟡 below = logic built, nothing real feeds it. |
 | Spec | Drafted 2026-11-13; unreviewed. |
 | Scope | 25 functional requirements (15 P0, 9 P1, 1 P2), 13 acceptance metrics (6 release-blocking), 18 edge cases. |
 | Backend | None planned. |
@@ -84,7 +84,7 @@ top of this section.**
 | FR-23.4 | Implicit calibration, explicit fallback, head-only path | P0 | 🟡 |
 | FR-23.5 | Quality gating to `unknown` | P0 | 🟡 |
 | FR-23.6 | Pure, clock-injected director | P0 | ✅ |
-| FR-23.7 | Directed gaze on `TalkingHead` | P0 | ⬜ |
+| FR-23.7 | Directed gaze on `TalkingHead` | P0 | 🟡 |
 | FR-23.8 | Mutual gaze with human timing | P0 | 🟡 |
 | FR-23.9 | Panel gaze | P0 | 🟡 |
 | FR-23.10 | Away handling | P0 | 🟡 |
@@ -112,9 +112,12 @@ The spec's §14 is the full fourteen-day order (pressure mode is the last two
 days, after the standard room works). The first three steps, and why
 they come first:
 
-1. ⬜ **Panel gaze from room state alone** (spec day 2–3). Needs no camera and
-   no consent, changes `@ai/core` and the director only, and is visible in a
-   demo on its own. If the sensor slips, this still ships.
+1. 🟡 **Panel gaze from room state alone** (spec day 2–3). Needs no camera and
+   no consent. Built 2026-12-09 on `feat/panel-gaze` in four repos and checked
+   on real heads in a test page; not yet seen in a live interview. To release,
+   in order: Core (`gaze` prop, v0.44.0, tag it); this repo (`panelGaze.ts`);
+   M06 (`usePanelGaze`, then pin both in `package.json`; its CI token must be
+   able to read this repo); Platform_Shell (alias and stand-in).
 2. ⬜ **Sensor worker and debug overlay** (day 1). Everything else waits on
    seeing real `PresenceFrame`s on the lab laptops, including the cost to the
    heads' frame rate.
