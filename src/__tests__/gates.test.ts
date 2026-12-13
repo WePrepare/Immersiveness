@@ -55,6 +55,15 @@ describe("gates", () => {
     }
   });
 
+  it("nothing flows to M18: src imports only its own files and names no proctoring module (AC-23.3)", () => {
+    for (const f of files) {
+      const src = readFileSync(join(SRC, f), "utf8");
+      for (const m of src.matchAll(/(?:from|import)\s*\(?\s*["']([^"']+)["']/g)) expect(m[1], f).toMatch(/^\.\//);
+      const code = src.split("\n").filter((l) => !/^\s*(\*|\/\/|\/\*)/.test(l)).join("\n");
+      expect(code, f).not.toMatch(/\bM18\b|proctor|integrity/i);
+    }
+  });
+
   it("no inference of feeling, personality or honesty (FR-23.12 forbidden terms)", () => {
     const forbidden = /\b(nervous|anxious|confident|honest|lying|deceptive|stress(ed)?|emotion)\b/i;
     for (const f of files) {

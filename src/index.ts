@@ -13,5 +13,10 @@ export { CALIBRATION, cornerTargets, createCalibrator, gazeFeature, middleFeatur
 export type { CalibrationReason, CalibrationSource, CalibrationStatus } from "./calibration";
 export type { DirectorDeps } from "./director";
 export * from "./types";
+export { backdropOffset, createDepth, DEPTH, horizontalPosition } from "./depth";
+export type { Depth, DepthOffset } from "./depth";
+export { PLACED_VOICES, panFor } from "./placedVoices";
+export { conditionOrder, FREE_TEXT_PROMPT, ITEMS as PRESENCE_ITEMS, killSwitchFor, pairedDifference, score as scorePresence, SCALE as PRESENCE_SCALE } from "./study";
+export type { Answers as PresenceAnswers, Condition as StudyCondition, Scored as PresenceScored } from "./study";
 export { createPanelGaze } from "./panelGaze";
 export type { GazeDirection } from "./panelGaze";
