@@ -13,7 +13,7 @@ npm test          # vitest
 npm run typecheck
 ```
 
-Status: started, logic only (about 40% of the requirements, counted 2026-12-03).
+Status: started, logic only (about 48% of the requirements, counted 2026-12-13).
 
-- **Built:** data contracts and the cue whitelist, the attention estimator, the calibrator, the director (mutual gaze, staggered panel gaze, away handling), backchannel nods, opt-in pressure mode and the degradation ladder.
+- **Built:** head-coupled depth, placed voices, the presence questionnaire and study flag, data contracts and the cue whitelist, the attention estimator, the calibrator, the director (mutual gaze, staggered panel gaze, away handling), backchannel nods, opt-in pressure mode and the degradation ladder.
 - **Not built:** the camera sensor, the consent card, the room hook and the `TalkingHead` props. It has been tested on scripted frames and a simulated person only.
