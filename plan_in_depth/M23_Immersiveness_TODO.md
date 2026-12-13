@@ -1,8 +1,8 @@
 # M23 — TODO · Immersiveness (the Presence Layer)
 
-> **Completion: 54%** — 3 of 25 requirements are done (FR-23.6, 23.11, 23.12), 21 are partly done and 1 is not started (FR-23.1, the sensor). Logic only: nothing real feeds it yet (see §1).
+> **Completion: 56%** — 3 of 25 requirements are done (FR-23.6, 23.11, 23.12), 22 are partly done and none is not started. Logic only: nothing real feeds it yet (see §1).
 >
-> _Method: `(met + ½ × partial) ÷ total`, counted from the requirement rows in §2, 2026-12-13 (now 54%) — the same measure the other modules use. The 2026-12-03 header said 14 partly and 8 not started; the rows in §2 were 15 and 7 (also 3 done), which is 42%, not 40%. Corrected here._
+> _Method: `(met + ½ × partial) ÷ total`, counted from the requirement rows in §2, 2026-12-13 (now 56%) — the same measure the other modules use. The 2026-12-03 header said 14 partly and 8 not started; the rows in §2 were 15 and 7 (also 3 done), which is 42%, not 40%. Corrected here._
 
 Task list for taking **M23 — Immersiveness** to 100% of [M23_Immersiveness.md](M23_Immersiveness.md).
 
@@ -78,7 +78,7 @@ top of this section.**
 
 | ID | Requirement | P | State |
 |---|---|---|---|
-| FR-23.1 | Sensor in a Web Worker, on device, ≤ 15 fps | P0 | ⬜ |
+| FR-23.1 | Sensor in a Web Worker, on device, ≤ 15 fps | P0 | 🟡 |
 | FR-23.2 | Opt-in with an equal "just the preview" choice | P0 | 🟡 |
 | FR-23.3 | Coarse attention target per frame | P0 | 🟡 |
 | FR-23.4 | Implicit calibration, explicit fallback, head-only path | P0 | 🟡 |
@@ -127,6 +127,8 @@ they come first:
 ---
 
 ### Asks of other repositories (this repo does not edit them)
+
+- **FR-23.1 is partly done:** the sensor's pure half (frame building, quality gate, throttle, bus) is in `@ai/core` PR [Platform_Core#16](https://github.com/WePrepare/Platform_Core/pull/16). Still missing: the Web Worker that runs MediaPipe Face Landmarker on a camera (with the `@mediapipe/tasks-vision` dependency), and a check on a real webcam of the yaw and pitch signs, the mirroring and the landmark indices. M12's gate thresholds are not in either repo, so the gate's numbers are provisional.
 
 - **`@ai/core`:** the `presence/` package (sensor worker, estimator, bus); `TalkingHead` props `nod`, `attentive` and `depth` (apply `createDepth().update(...)`, in centimetres, to the heads' camera and `backdropOffset(...)` to the backdrop); a per-speaker stereo panner fed from `panFor(tiles, window)`; a room-tone loop.
 - **M06:** host the consent card and the questionnaire (`PRESENCE_ITEMS`, `scorePresence`); log only the study condition and the scores to M19.
