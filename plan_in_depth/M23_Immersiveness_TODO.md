@@ -1,8 +1,8 @@
 # M23 — TODO · Immersiveness (the Presence Layer)
 
-> **Completion: 48%** — 3 of 25 requirements are done (FR-23.6, 23.11, 23.12), 18 are partly done and 4 are not started. Logic only: nothing real feeds it yet (see §1).
+> **Completion: 56%** — 3 of 25 requirements are done (FR-23.6, 23.11, 23.12), 22 are partly done and none is not started. Logic only: nothing real feeds it yet (see §1).
 >
-> _Method: `(met + ½ × partial) ÷ total`, counted from the requirement rows in §2, 2026-12-13 — the same measure the other modules use. The 2026-12-03 header said 14 partly and 8 not started; the rows in §2 were 15 and 7 (also 3 done), which is 42%, not 40%. Corrected here._
+> _Method: `(met + ½ × partial) ÷ total`, counted from the requirement rows in §2, 2026-12-13 (now 56%) — the same measure the other modules use. The 2026-12-03 header said 14 partly and 8 not started; the rows in §2 were 15 and 7 (also 3 done), which is 42%, not 40%. Corrected here._
 
 Task list for taking **M23 — Immersiveness** to 100% of [M23_Immersiveness.md](M23_Immersiveness.md).
 
@@ -66,7 +66,7 @@ top of this section.**
 
 | | |
 |---|---|
-| Status | **Started, logic only** (2026-11-14). In this repo: data contracts, the attention estimator, the calibrator (implicit fit, four-corner fallback, refinement), pressure mode (`pressure.ts`: entry gate, seeded cues, persona coolness, ease off, closing line; the director's cold register: stiller face, notes glances, longer holds, 0.2x nods, silent away handling), backchannel nods (mic-only, at pauses; `RoomSnapshot.studentSpeaking` must come from M11 `useTurnTaking`), the degradation ladder (steps down on the speaking head's frame rate, never back up), and the director (mutual gaze, staggered panel gaze, away handling). 137 tests pass; typecheck clean. 2026-12-13 on `feat/room-outputs`: head-coupled depth (`depth.ts`: clamp, smoothing, ease to centre), placed voices (`placedVoices.ts`: pan from live tiles, capped at 0.4), and the presence questionnaire with the counterbalanced study flag (`study.ts`; the item wording is a draft), plus a gate that `src` imports nothing outside itself and never names M18 (AC-23.3). Panel gaze is wired to real heads on branches (2026-12-09, see section 3), not merged. **Tested on scripted frames and a simulated person only: no real camera, no sensor, no consent card; of the `TalkingHead` props only `gaze` exists.** On the simulated person the region accuracy stays above 85% up to about 3 degrees of per-frame gaze noise and drops to 74% at 4 and 48% at 6; real webcam noise is unmeasured. 🟡 below = logic built, nothing real feeds it. |
+| Status | **Started, logic only** (2026-11-14). In this repo: data contracts, the attention estimator, the calibrator (implicit fit, four-corner fallback, refinement), pressure mode (`pressure.ts`: entry gate, seeded cues, persona coolness, ease off, closing line; the director's cold register: stiller face, notes glances, longer holds, 0.2x nods, silent away handling), backchannel nods (mic-only, at pauses; `RoomSnapshot.studentSpeaking` must come from M11 `useTurnTaking`), the degradation ladder (steps down on the speaking head's frame rate, never back up), and the director (mutual gaze, staggered panel gaze, away handling). 155 tests pass; typecheck clean. 2026-12-13 on `feat/room-outputs`: head-coupled depth (`depth.ts`: clamp, smoothing, ease to centre), placed voices (`placedVoices.ts`: pan from live tiles, capped at 0.4), and the presence questionnaire with the counterbalanced study flag (`study.ts`; the item wording is a draft), the entry and exit ritual as a state machine with the greeting as the calibration window (`ritual.ts`), focus mode (`focus.ts`), room-tone gain and fade (`roomTone.ts`), spoken backchannels and the standard-register note glance (`spoken.ts`; they are not on `RoomCues` yet, since adding a cue is a spec change the team has to agree), plus a gate that `src` imports nothing outside itself and never names M18 (AC-23.3). Panel gaze is wired to real heads on branches (2026-12-09, see section 3), not merged. **Tested on scripted frames and a simulated person only: no real camera, no sensor, no consent card; of the `TalkingHead` props only `gaze` exists.** On the simulated person the region accuracy stays above 85% up to about 3 degrees of per-frame gaze noise and drops to 74% at 4 and 48% at 6; real webcam noise is unmeasured. 🟡 below = logic built, nothing real feeds it. |
 | Spec | Drafted 2026-11-13; unreviewed. |
 | Scope | 25 functional requirements (15 P0, 9 P1, 1 P2), 13 acceptance metrics (6 release-blocking), 18 edge cases. |
 | Backend | None planned. |
@@ -78,7 +78,7 @@ top of this section.**
 
 | ID | Requirement | P | State |
 |---|---|---|---|
-| FR-23.1 | Sensor in a Web Worker, on device, ≤ 15 fps | P0 | ⬜ |
+| FR-23.1 | Sensor in a Web Worker, on device, ≤ 15 fps | P0 | 🟡 |
 | FR-23.2 | Opt-in with an equal "just the preview" choice | P0 | 🟡 |
 | FR-23.3 | Coarse attention target per frame | P0 | 🟡 |
 | FR-23.4 | Implicit calibration, explicit fallback, head-only path | P0 | 🟡 |
@@ -96,10 +96,10 @@ top of this section.**
 | FR-23.16 | Backchannel nods | P1 | 🟡 |
 | FR-23.17 | Head-coupled depth | P1 | 🟡 |
 | FR-23.18 | Placed voices | P1 | 🟡 |
-| FR-23.19 | Room tone; entry and exit ritual | P1 | ⬜ |
-| FR-23.20 | Focus mode | P1 | ⬜ |
+| FR-23.19 | Room tone; entry and exit ritual | P1 | 🟡 |
+| FR-23.20 | Focus mode | P1 | 🟡 |
 | FR-23.21 | Presence questionnaire and study flag | P1 | 🟡 |
-| FR-23.22 | Spoken backchannels; note-taking glance | P2 | ⬜ |
+| FR-23.22 | Spoken backchannels; note-taking glance | P2 | 🟡 |
 | FR-23.23 | Pressure mode, opt-in per session | P1 | 🟡 |
 | FR-23.24 | Pressure cues scripted, never from scores or the face | P1 | 🟡 |
 | FR-23.25 | "Ease off" control and the closing line | P1 | 🟡 |
@@ -128,7 +128,9 @@ they come first:
 
 ### Asks of other repositories (this repo does not edit them)
 
-- **`@ai/core`:** the `presence/` package (sensor worker, estimator, bus); `TalkingHead` props `nod`, `attentive` and `depth` (apply `createDepth().update(...)`, in centimetres, to the heads' camera and `backdropOffset(...)` to the backdrop); a per-speaker stereo panner fed from `panFor(tiles, window)`; a room-tone loop.
+- **FR-23.1 is partly done:** the sensor's pure half (frame building, gate, throttle, bus) is merged in `@ai/core` ([Platform_Core#16](https://github.com/WePrepare/Platform_Core/pull/16)); the MediaPipe Face Landmarker worker, the client and the browser wiring are in the open [Platform_Core#18](https://github.com/WePrepare/Platform_Core/pull/18). Checked in a browser on a video with a face (loads in about 4.5 s, detects, 8-32 ms a frame), **not on a live webcam**. Still open: a webcam run on the lab laptops (yaw and pitch signs, mirroring, landmark indices, translation units, the cost to the speaking head's frame rate); **the worker must be a classic worker** (an ES-module worker fails: MediaPipe needs `importScripts`), so M06 has to serve it as one, which Vite's dev server does not do by default; and M12's gate thresholds, which are in neither repo, so the gate's numbers are provisional.
+
+- **`@ai/core`:** the `presence/` package (sensor worker, estimator, bus); `TalkingHead` props `nod`, `attentive` and `depth` are built in the open [Platform_Core#17](https://github.com/WePrepare/Platform_Core/pull/17) (v0.45.0) and not yet seen on live heads; the backdrop's smaller shift (`backdropOffset(...)`) is not wired there; a per-speaker stereo panner fed from `panFor(tiles, window)`; a room-tone loop.
 - **M06:** host the consent card and the questionnaire (`PRESENCE_ITEMS`, `scorePresence`); log only the study condition and the scores to M19.
 
 ---
