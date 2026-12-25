@@ -103,8 +103,11 @@ describe("the three M06 cues", () => {
   });
 
   it("no cut-in before the answer has run a while", () => {
-    const pr = started("cut");
-    for (let i = 0; i < 30; i++) expect(pr.during(`t${i}`, 5000)).toBeNull();
+    // Every seed and turn, up to the moment the window opens: the coldest panel used to cut in from 21 s.
+    for (let s = 0; s < 20; s++) {
+      const pr = started(`cut${s}`);
+      for (let i = 0; i < 30; i++) expect(pr.during(`t${i}`, PRESSURE.cutInAfterMs[0] - 1)).toBeNull();
+    }
   });
 
   it("nothing fires while pressure is off", () => {

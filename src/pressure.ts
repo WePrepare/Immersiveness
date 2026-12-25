@@ -132,7 +132,8 @@ export function createPressure(deps: PressureDeps) {
       if (!active || cutInTurns.has(turnId) || cutIns >= PRESSURE.maxCutInsPerSession) return null;
       const c = coolest("cut_in");
       if (c <= 0 || hash01(deps.seed, turnId, "cut") >= c) return null;
-      const at = lerp(PRESSURE.cutInAfterMs, hash01(deps.seed, turnId, "cut_at")) * (1 - 0.3 * c);
+      // A colder panel cuts in earlier in the window, and never before the window opens.
+      const at = lerp(PRESSURE.cutInAfterMs, hash01(deps.seed, turnId, "cut_at") * (1 - 0.3 * c));
       if (elapsedMs < at) return null;
       cutInTurns.add(turnId);
       cutIns += 1;
